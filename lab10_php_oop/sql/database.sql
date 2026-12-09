@@ -9,7 +9,9 @@ DROP TABLE IF EXISTS users;
 CREATE TABLE users (
     id    INT AUTO_INCREMENT PRIMARY KEY,
     nama  VARCHAR(100) NOT NULL,
-    email VARCHAR(120) NOT NULL UNIQUE
+    email VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,                 -- Praktikum 11
+    role  VARCHAR(20) NOT NULL DEFAULT 'user'            -- Praktikum 11
 ) ENGINE=InnoDB;
 
 CREATE TABLE kategori (
@@ -29,9 +31,11 @@ CREATE TABLE artikel (
         REFERENCES kategori(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
-INSERT INTO users (nama, email) VALUES
- ('Budi Santoso', 'budi@example.com'),
- ('Siti Aminah',  'siti@example.com');
+-- password_hash '!' = akun data awal TIDAK bisa dipakai login (bukan hash valid).
+-- Buat akun baru lewat /auth/register.
+INSERT INTO users (nama, email, password_hash) VALUES
+ ('Budi Santoso', 'budi@example.com', '!'),
+ ('Siti Aminah',  'siti@example.com', '!');
 
 INSERT INTO kategori (nama) VALUES ('Teknologi'), ('Pendidikan'), ('Berita');
 

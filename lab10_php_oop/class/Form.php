@@ -137,7 +137,7 @@ class Form
                 case "password":
                     // Password tidak pernah ditampilkan kembali.
                     echo '<input type="password" name="' . $name . '"'
-                       . $this->htmlAttrs($attr, ["required", "placeholder"]) . '>';
+                       . $this->htmlAttrs($attr, ["required", "placeholder", "minlength"]) . '>';
                     break;
 
                 default: // text, date, email, number
