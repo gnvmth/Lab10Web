@@ -6,13 +6,14 @@ $rows = $db->getAllUsers();
 <h2>Daftar Pengguna</h2>
 <p><a class="btn" href="<?= e(BASE_URL) ?>user/tambah">+ Tambah Pengguna</a></p>
 <table class="data">
-<tr><th>No</th><th>Nama</th><th>Email</th><th>Aksi</th></tr>
-<?php if (!$rows): ?><tr><td colspan="4">Belum ada pengguna.</td></tr><?php endif; ?>
+<tr><th>No</th><th>Nama</th><th>Email</th><th>Role</th><th>Aksi</th></tr>
+<?php if (!$rows): ?><tr><td colspan="5">Belum ada pengguna.</td></tr><?php endif; ?>
 <?php foreach ($rows as $i => $r): ?>
 <tr>
   <td><?= $i + 1 ?></td>
   <td><?= e($r["nama"]) ?></td>
   <td><?= e($r["email"]) ?></td>
+  <td><?= e($r["role"]) ?></td>
   <td>
     <a class="btn btn-warn btn-small" href="<?= e(BASE_URL) ?>user/ubah?id=<?= (int)$r["id"] ?>">Ubah</a>
     <form class="inline" method="post" action="<?= e(BASE_URL) ?>user/hapus"

@@ -10,4 +10,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 <h2>Tambah Pengguna</h2>
-<?php buatFormUser($values, $errors, "Simpan Pengguna")->displayForm(); ?>
+<?php buatFormUser($values, $errors, "Simpan Pengguna", true)->displayForm(); ?>

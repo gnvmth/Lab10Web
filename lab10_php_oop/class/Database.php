@@ -138,7 +138,7 @@ class Database
 
     public function getAllUsers()
     {
-        return $this->query("SELECT id, nama, email FROM users ORDER BY id");
+        return $this->query("SELECT id, nama, email, role FROM users ORDER BY id");
     }
 
     public function insertUser($nama, $email)
@@ -150,6 +150,30 @@ class Database
     public function deleteUser($id)
     {
         $this->query("DELETE FROM users WHERE id = ?", [(int)$id]);
+        return true;
+    }
+
+    /* ---------- Method autentikasi (Praktikum 11) ---------- */
+
+    /** Cari user berdasarkan email (null jika tidak ada). */
+    public function findUserByEmail($email)
+    {
+        $rows = $this->query(
+            "SELECT id, nama, email, password_hash, role
+               FROM users WHERE email = ? LIMIT 1",
+            [(string)$email]
+        );
+        return $rows[0] ?? null;
+    }
+
+    /** Simpan user baru. $passwordHash HARUS hasil password_hash(). Role selalu 'user'. */
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user";
+        $this->query(
+            "INSERT INTO users (nama, email, password_hash, role) VALUES (?, ?, ?, ?)",
+            [(string)$nama, (string)$email, (string)$passwordHash, $role]
+        );
         return true;
     }
 
